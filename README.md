@@ -1,4 +1,4 @@
-# 🌱 Smart Plant Monitoring & Automatic Irrigation
+# 🌱 Smart Plant Irrigation System
 
 <p align="center">
 
