@@ -1,70 +1,215 @@
-# 🌱 Smart Plant Monitoring System
+# 🌱 Smart Plant Monitoring & Automatic Irrigation
 
-An embedded system project for **automatic plant watering** using soil moisture sensing, environmental monitoring, and relay-based pump control.
+<p align="center">
+
+<img src="https://img.shields.io/badge/Embedded%20Systems-Project-00979D?style=for-the-badge&logo=arduino&logoColor=white"/>
+<img src="https://img.shields.io/badge/Arduino-Uno-00979D?style=for-the-badge&logo=arduino&logoColor=white"/>
+<img src="https://img.shields.io/badge/Language-C%2FC%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white"/>
+<img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge"/>
+
+</p>
+
+<p align="center">
+
+**🌱 Sense • 🧠 Decide • 💧 Automate**
+
+*A sensor-driven embedded system for automatic plant irrigation and environmental monitoring.*
+
+</p>
 
 ---
 
 ## 📌 Overview
 
-This system continuously monitors:
+The **Smart Plant Monitoring & Automatic Irrigation System** is an embedded system designed to monitor plant conditions and automatically control irrigation based on soil moisture.
 
-* 🌡️ Temperature
-* 💧 Humidity
-* 🌱 Soil Moisture
+The system combines **sensor acquisition, embedded decision logic, actuator control, and local data visualization** using an Arduino Uno.
 
-Based on soil conditions, it **automatically controls a water pump** to maintain optimal plant health.
+### What it monitors
+
+🌱 **Soil Moisture**
+🌡️ **Temperature**
+💧 **Humidity**
+
+### What it controls
+
+💧 **Water Pump**
+🔊 **Buzzer**
+💡 **Status LED**
+
+### What it provides
+
+🖥️ **16×2 I²C LCD**
+📟 **Serial Monitoring**
 
 ---
 
-## 🚀 Features
+## ✨ Features
 
-* ✅ Automatic irrigation system
-* ✅ Soil moisture-based decision making
-* ✅ Temperature & humidity monitoring (DHT11)
-* ✅ LCD display (16x2 I2C)
-* ✅ Serial data logging
-* ✅ Buzzer & LED status indication
-* ✅ Modular driver-based code structure
+<p align="center">
+
+| Feature                     | Implementation |
+| :-------------------------- | :------------: |
+| 🌱 Soil Moisture Monitoring |        ✅       |
+| 💧 Automatic Irrigation     |        ✅       |
+| 🌡️ Temperature Monitoring  |        ✅       |
+| 💦 Humidity Monitoring      |        ✅       |
+| 🖥️ I²C LCD                 |        ✅       |
+| 📟 Serial Logging           |        ✅       |
+| ⚙️ Relay Pump Control       |        ✅       |
+| 🔊 Buzzer Indication        |        ✅       |
+| 💡 LED Status               |        ✅       |
+| 🧩 Modular Firmware         |        ✅       |
+| 🌐 IoT Connectivity         |       🔜       |
+
+</p>
 
 ---
 
-## 🧠 Working Principle
+## 🛠️ Technology Stack
+
+<p align="center">
+
+<img src="https://img.shields.io/badge/Arduino%20Uno-00979D?style=flat-square&logo=arduino&logoColor=white"/>
+<img src="https://img.shields.io/badge/C%2FC%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white"/>
+<img src="https://img.shields.io/badge/I²C-Communication-orange?style=flat-square"/>
+<img src="https://img.shields.io/badge/DHT11-Sensor-blue?style=flat-square"/>
+<img src="https://img.shields.io/badge/Soil%20Moisture-Sensor-8BC34A?style=flat-square"/>
+<img src="https://img.shields.io/badge/Relay-Control-red?style=flat-square"/>
+<img src="https://img.shields.io/badge/Embedded-Firmware-6A1B9A?style=flat-square"/>
+
+</p>
+
+---
+
+## 🏗️ System Architecture
 
 ```text
-Soil Sensor → Arduino → Decision Logic → Relay → Water Pump
-                         ↓
-              LCD / Serial / Buzzer / LED
-```
+                         SMART PLANT SYSTEM
 
-* If soil is **dry** → Pump turns ON
-* If soil is **wet** → Pump turns OFF
-* Sensor data is continuously displayed and logged
+              ┌─────────────────────────────┐
+              │        SENSOR LAYER         │
+              │                             │
+              │  🌱 Soil Moisture Sensor    │
+              │  🌡️ DHT11                   │
+              └──────────────┬──────────────┘
+                             │
+                             ▼
+              ┌─────────────────────────────┐
+              │         ARDUINO UNO         │
+              │                             │
+              │  • Sensor Acquisition       │
+              │  • Data Processing          │
+              │  • Decision Logic           │
+              │  • System Control           │
+              └──────────────┬──────────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │              │              │
+              ▼              ▼              ▼
+        ┌──────────┐   ┌──────────┐   ┌────────────┐
+        │   LCD    │   │  Serial  │   │ LED/Buzzer │
+        │   I²C    │   │ Monitor  │   │   Status   │
+        └──────────┘   └──────────┘   └────────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │ Relay Controller│
+                    └────────┬────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │   Water Pump    │
+                    └────────┬────────┘
+                             │
+                             ▼
+                          🌱 Plant
+```
 
 ---
 
-## 🛠️ Hardware Used
+## 🔄 How It Works
 
-* Arduino Uno
-* DHT11 Temperature & Humidity Sensor
-* Soil Moisture Sensor
-* Relay Module (5V)
-* Water Pump
-* LCD 16x2 (I2C)
-* Buzzer
-* LED
-* Power Supply
+```text
+Sensor Reading
+      ↓
+Read Soil Moisture
+      ↓
+Read Temperature & Humidity
+      ↓
+Arduino Processes Data
+      ↓
+Check Soil Condition
+      ↓
+ ┌────┴────┐
+ │         │
+DRY       WET
+ │         │
+ ▼         ▼
+Pump ON   Pump OFF
+ │         │
+ └────┬────┘
+      ↓
+Update LCD / Serial / Status
+      ↓
+Repeat
+```
 
-👉 See full details: `hardware/components_list.md`
+---
+
+## 📊 Example Output
+
+```text
+╔════════════════════════════════╗
+║  SMART PLANT MONITORING        ║
+╠════════════════════════════════╣
+║ Temperature : 28.5 °C          ║
+║ Humidity    : 65 %             ║
+║ Soil        : 720              ║
+║ Status      : DRY              ║
+║ Pump        : ACTIVE            ║
+╚════════════════════════════════╝
+
+[PUMP] ON
+```
+
+---
+
+## 🔧 Hardware
+
+| Component            | Qty | Purpose                |
+| :------------------- | :-: | :--------------------- |
+| Arduino Uno          |  1  | Main controller        |
+| DHT11                |  1  | Temperature & humidity |
+| Soil Moisture Sensor |  1  | Soil monitoring        |
+| 5V Relay Module      |  1  | Pump switching         |
+| Water Pump           |  1  | Irrigation             |
+| 16×2 I²C LCD         |  1  | Data display           |
+| Buzzer               |  1  | Audio indication       |
+| LED                  |  1  | Status indication      |
+
+📄 **Detailed hardware:** [`hardware/components_list.md`](hardware/components_list.md)
 
 ---
 
 ## 🔌 Pin Configuration
 
-👉 Refer: `hardware/pin_configuration.md`
+| Module        |  Arduino Uno  | Function               |
+| :------------ | :-----------: | :--------------------- |
+| Soil Moisture | As configured | Moisture measurement   |
+| DHT11         | As configured | Temperature / Humidity |
+| LCD SDA       |       A4      | I²C Data               |
+| LCD SCL       |       A5      | I²C Clock              |
+| Relay         | As configured | Pump control           |
+| Buzzer        | As configured | Alert                  |
+| LED           | As configured | Status                 |
+
+📄 **Full pin configuration:** [`hardware/pin_configuration.md`](hardware/pin_configuration.md)
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 smart-plant-monitoring-system/
@@ -75,69 +220,80 @@ smart-plant-monitoring-system/
 │   └── drivers/
 │       ├── dht_sensor.c
 │       ├── soil_sensor.c
-│       ├── lcd_i2c.c
+│       └── lcd_i2c.c
 │
 ├── hardware/
 │   ├── components_list.md
 │   └── pin_configuration.md
 │
 ├── docs/
+│
 ├── test/
 │   └── test_cases.md
 │
 ├── README.md
-├── LICENSE
+└── LICENSE
 ```
 
 ---
 
 ## 🧪 Testing
 
-Test cases included for:
+The system is validated across the main operating conditions.
 
-* Sensor validation
-* Pump activation logic
-* Error handling
-* Display updates
+| Test Condition    | Expected Result                  |
+| :---------------- | :------------------------------- |
+| Dry soil          | Pump ON                          |
+| Wet soil          | Pump OFF                         |
+| DHT11 reading     | Temperature & humidity available |
+| LCD communication | Values displayed                 |
+| Relay activation  | Pump control triggered           |
+| Serial monitoring | Sensor data logged               |
+| Buzzer / LED      | Correct status indication        |
 
-👉 See: `test/test_cases.md`
-
----
-
-## 📊 Sample Output (Serial Monitor)
-
-```text
-[PUMP] ON
-Temp: 28.5 C
-Humidity: 65 %
-Soil: 720
-Pump: ACTIVE
-```
+📄 **Test cases:** [`test/test_cases.md`](test/test_cases.md)
 
 ---
 
-## ⚙️ How to Run
+## 🚀 Getting Started
 
-1. Clone the repository:
+### Clone
 
 ```bash
 git clone https://github.com/sunilmohanty23/smart-plant-monitoring-system.git
+cd smart-plant-monitoring-system
 ```
 
-2. Open in Arduino IDE / VS Code
+### Upload Firmware
 
-3. Upload code to Arduino
-
-4. Connect hardware as per pin configuration
+1. Open the firmware in Arduino IDE.
+2. Select **Arduino Uno**.
+3. Select the correct COM port.
+4. Connect the hardware according to the pin configuration.
+5. Upload the firmware.
+6. Open Serial Monitor.
 
 ---
 
-## 🔮 Future Improvements
+## 🔮 Roadmap
 
-* 🌐 IoT integration (MQTT / Node-RED)
-* 📱 Mobile app monitoring
-* ⚡ Low power optimization
-* 🧠 TinyML-based plant health prediction
+* [x] Soil moisture monitoring
+* [x] Automatic irrigation
+* [x] Temperature monitoring
+* [x] Humidity monitoring
+* [x] LCD interface
+* [x] Serial monitoring
+* [x] Relay-based pump control
+* [x] Modular firmware structure
+* [ ] ESP32 integration
+* [ ] MQTT connectivity
+* [ ] Cloud monitoring
+* [ ] Web dashboard
+* [ ] Mobile notifications
+* [ ] Remote pump control
+* [ ] Adaptive irrigation
+* [ ] Custom PCB
+* [ ] Solar-powered operation
 
 ---
 
@@ -145,11 +301,32 @@ git clone https://github.com/sunilmohanty23/smart-plant-monitoring-system.git
 
 **Sunil Kumar Mohanty**
 
-🔗 LinkedIn: https://www.linkedin.com/in/sunil-mohanty5
+Electronics & Telecommunication Engineering
+**Focus:** Embedded Systems & IoT
 
+<p>
+<a href="https://github.com/sunilmohanty23">
+<img src="https://img.shields.io/badge/GitHub-sunilmohanty23-181717?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
+<a href="https://www.linkedin.com/in/sunil-mohanty5/">
+<img src="https://img.shields.io/badge/LinkedIn-Sunil%20Mohanty-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
+</a>
+</p>
 
 ---
 
-## 📜 License
+## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the **MIT License**.
+
+See [`LICENSE`](LICENSE) for details.
+
+---
+
+<p align="center">
+
+### 🌱 Sense → Decide → Act
+
+**Building practical embedded systems for smarter automation.**
+
+</p>
